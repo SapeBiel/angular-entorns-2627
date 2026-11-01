@@ -10,6 +10,7 @@ export class Botiga {
 title='Botiga de bindings';
 productes : ProducteLab[] = PRODUCTES_LAB;
 carret:number[] = [];
+afegitAlCarret: boolean = false;
 
 //Creea un metode per mostrar el que hi ha al carrret
 
@@ -32,7 +33,7 @@ carret:number[] = [];
     return 'https://botiga.cat/producte/${p.id}';
   }
 
-  afegir(p: ProducteLab) : void{
+  afegir5(p: ProducteLab) : void{
     if(this.teEstoc(p)){
       this.carret.push(p.id);
     }
@@ -45,6 +46,10 @@ carret:number[] = [];
           }
         }
         return false;
+  }
+
+  afegit(): void {
+  this.afegitAlCarret = true;
   }
 
 }
