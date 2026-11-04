@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { ProducteLab, PRODUCTES_LAB } from '../producte-lab';
+import { FitxaProducte } from '../fitxa-producte/fitxa-producte';
 @Component({
   selector: 'app-botiga',
-  imports: [],
+  imports: [FitxaProducte],
   templateUrl: './botiga.html',
   styleUrl: './botiga.css',
 })
@@ -19,20 +20,6 @@ cerca = '';
     return p.estoc> 0;
   }
 
-  classesFitxa(p: ProducteLab): string{
-    const classses = ['fitxa'];
-    if(p.preu > 500) classses.push('destacat');
-    if(p.preu<50) classses.push('oferta');
-    if(p.estoc === 0) classses.push ('esgotat');
-    return classses.join(' ');
-  }
-  imatgeSegura(p: ProducteLab) : string{
-    return p.imatgeUrl || 'https://placehold.co/300x180?text=Sense+imatge';
-  }
-
-  urlFitxa (p:ProducteLab) : string{
-    return 'https://botiga.cat/producte/${p.id}';
-  }
 
   afegir(p: ProducteLab) : void{
     if(this.teEstoc(p)&& !this.alCarret(p)){
