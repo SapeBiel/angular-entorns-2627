@@ -1,32 +1,16 @@
-<!--Aquest fitxer conte la vista: estructura HTML i bindings {{}}-->
+<!--Aquest fitxer conté la vista: estructura HTML i bindings {{}}-->
 
-<!--
-div class ="tarjeta">
-    <h2> {{nom}}</h2>
-    <p> Preu : {{preu}}€</p>
-    <p> Estoc : {{estoc}}</p>
-    <p> Preu amb iva (21%) : {{preu * 1.21}}</p>
-    <p> {{estoc > 0 ? 'Disponible' : 'Esgotat'}}</p>
-</div>-->
-
-<div class="tarjeta">
-@if(producte.categoria == 'Informatica'){
-<h1>Destacat</h1>
-}
-
-<h2> {{producte.nom}}</h2>
-
-<p class="categoria"> {{producte.categoria}}</p>
-<p class="preu">{{ producte.preu }} € amb (+IVA) {{ preuAmbIva }}</p>
-@if(producte.preu == 0){
-<h3>Gratuit</h3>
-}@else if(producte.preu < 20){
-<h3>Oferta</h3>
-}
-@else if(producte.preu > 100){
-<h3>Premium</h3>
-}
-<p>Estoc: {{ producte.estoc}} unitats</p>
-<p>{{estatDisponible}}</p>
-
+<div class="tarjeta" [class.sense-estoc]="producte.estoc === 0">
+    <img [src]="imatge" [alt]="producte.nom" />
+    <h2> {{producte.nom}} </h2>
+    <p class="categoria"> {{producte.categoria}} </p>
+    <p class="preu"> {{ producte.preu }} € (+IVA): {{preuAmbIva}} €</p>
+    <p> Estoc: {{producte.estoc }} unitats</p>
+    @if (producte.estoc > 0) {
+    <p> {{estatDisponibilitat}}</p>
+    }
+    <button (click)="afegirAlCarret()" [disabled]="producte.estoc === 0">Afegir al carret</button>
+    <!-- (3) click al boto -->
+     <a [routerLink] = "['/botiga', producte.id]"> Detall de producte </a>
+     <!-- aqui passarem el producte-->
 </div>

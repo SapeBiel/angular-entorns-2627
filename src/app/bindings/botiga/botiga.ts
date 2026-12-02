@@ -1,63 +1,26 @@
 import { Component } from '@angular/core';
-import { ProducteLab, PRODUCTES_LAB } from '../producte-lab';
-import { FitxaProducte } from '../fitxa-producte/fitxa-producte';
+import { Producte } from '../../interfaces/producte';
+import { PRODUCTES } from '../../data/productes';
+import { Tarjeta } from '../../components/tarjeta/tarjeta';
+import { RouterLink } from '@angular/router';
+
 @Component({
   selector: 'app-botiga',
-  imports: [FitxaProducte],
+  imports: [Tarjeta],
   templateUrl: './botiga.html',
   styleUrl: './botiga.css',
 })
 export class Botiga {
-title='Botiga de bindings';
-productes : ProducteLab[] = PRODUCTES_LAB;
-modeCompacte = false;
-carret:number[] = [];
-cerca = '';
+  title = 'Botiga';
+  productes: Producte[] = PRODUCTES;
+  carret: Producte[] = [];
 
-//Creea un metode per mostrar el que hi ha al carrret
-
-  teEstoc(p:ProducteLab): boolean{
-    return p.estoc> 0;
+  afegirAlCarret(p: Producte): void {
+    this.carret.push(p);
   }
 
-
-  afegir(p: ProducteLab) : void{
-    if(this.teEstoc(p)&& !this.alCarret(p)){
-      this.carret.push(p.id);
-    }
+  get totalCarret(): number {
+    return this.carret.reduce((total, p) => total + p.preu, 0);
   }
 
-
-  mostrarcarret(p : ProducteLab):boolean {
-    for(let l=0;l <this.carret.length;l++){
-          if(p.id == this.carret[l]){
-            return true;
-          }
-        }
-        return false;
-  }
-
-    alCarret(p:ProducteLab) : boolean{
-      return this.carret.includes(p.id);
-    }
-
-    treure(p: ProducteLab) : void{
-      this.carret = this.carret.filter(id => id !== p.id)
-    }
-    get totalCarret(): number{
-      return this.productes
-      .filter(p => this.alCarret(p))//Es queda amab els productes que hi ha al carret
-      .reduce((total,p)=> total + p.preu,0);// reduce suma els seus preus començant per 0
-    }
-
-    onCerca(event: Event) : void{
-      this.cerca = (event.target as HTMLInputElement).value;
-    }
-
-
-    get productesvisibles() : ProducteLab []{
-      const text = this.cerca.trim().toLowerCase()
-      return this.productes.filter(p => p.nom.toLowerCase().includes(text))
-    }
 }
-

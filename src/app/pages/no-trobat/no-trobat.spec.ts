@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FitxaProducte } from './fitxa-producte';
+import { NoTrobat } from './no-trobat';
 
-describe('FitxaProducte', () => {
-  let component: FitxaProducte;
-  let fixture: ComponentFixture<FitxaProducte>;
+describe('NoTrobat', () => {
+  let component: NoTrobat;
+  let fixture: ComponentFixture<NoTrobat>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FitxaProducte],
+      imports: [NoTrobat],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(FitxaProducte);
+    fixture = TestBed.createComponent(NoTrobat);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

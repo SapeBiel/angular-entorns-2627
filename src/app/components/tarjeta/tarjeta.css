@@ -1,21 +1,23 @@
-/*Aqest fitxer conte els ESTILS ENCAPSULATS --> nomes afecten a aquest component
+/*Aquest fitxer conté els ESTILS ENCAPSULATS --> només afecten a aquest component 
 .titol --> en aquest component
-.titol (app.css) --> OK, NO HI HA COMPLICTE
+.titol (app.css) --> OK, NO HI HA CONFLICTE
 */
 
 .tarjeta{
-    border: 1px solid black;
+    border: 1px solid #ccc;
     border-radius: 8px;
     padding: 16px;
     margin: 8px;
     width: 250px;
     display: inline-block;
-
 }
 
-h2{
-    color:#1F4E79;
-    font-size:1.1em;
+h2 {
+    color: #1F4E79;
+    font-size: 1.1rem;
 }
-
-/*Com mostro aquest component ??????*/
+.tarjeta img{
+    width: 100%;
+    height: 150px;
+    border-radius: 6px;
+}
